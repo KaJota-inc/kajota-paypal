@@ -18,12 +18,12 @@ Char count: 88
 ## Field 2 — One-line description (usually 120 char cap on Encode forms)
 
 ```
-PayPal x402 buyer agent, now Verified by Concordium — Agent Card registered, CIS-8 key bound to Base, testnet payments live.
+PayPal x402 buyer agent, now Verified by Concordium — registered in the CIS-8004 Agent Registry with its Agent Card on chain.
 ```
 
 Char count: 123 — if the form rejects, trim to:
 ```
-PayPal x402 buyer agent, Verified by Concordium — Agent Card + CIS-8 key bound to Base, testnet payments live.
+PayPal x402 buyer agent, Verified by Concordium — Agent Card registered on the CIS-8004 Agent Registry.
 ```
 (110 char)
 
@@ -36,7 +36,7 @@ Kajota is a Lagos-built, agent-powered commerce stack whose buyer agent already 
 
 For Concordium Trusted Agents, we added the accountability layer merchants need to transact with agents in production. The /chat buyer agent now runs a Concordium preflight before every payment, with Fizzl13's four-state taxonomy (verified-external-key, endpoint-unlisted, mismatch, revoked) and the cross-day diffs (payto_changed_bound as info; payto_changed as caution). The Mandate Inspector displays the Concordium annotation row inline. An MCP tool wraps /chat so A2A clients can check accountability over the standard protocol.
 
-The Kajota Agent Card is registered on Concordium testnet with CIS-8 key binding to our existing Base Sepolia + Arbitrum Sepolia keys — agents keep operating on their home chains, Concordium adds the verified-human record that 8004scan surfaces as a badge. Everything compiles together: four tx hashes on CCDExplorer (registration, card pin, Base key binding, x402 payment), one MCP tool, one preflight check, one Mandate Inspector annotation, and a 3-minute demo video showing the full buyer flow end-to-end.
+The Kajota buyer agent is registered on Concordium testnet as Agent #2046 in the CIS-8004 Agent Registry (contract <12802,0>), with its live Agent Card URL and metadata hash written on chain in one register transaction. Binding the agent's Base payout key via CIS-8 is the next step: the preflight already understands bound keys (verified-external-key), so the binding upgrades Kajota's own verdict without code changes.
 
 What makes the submission sharp: we are not a toolkit demo. The buyer agent was shipped Nov 12 for PayPal AI Hackathon; it has been paying real merchants on testnet since. Concordium turns an already-shipped commerce agent into a verified-human commerce agent, and the on-chain activity is live for judges to inspect at submit time, not simulated.
 
@@ -92,16 +92,12 @@ All four are implemented. If the form forces a single-track pick, choose **Verif
 
 ---
 
-## Field 8 — Four CCDExplorer links (the unambiguous proof per Encode's verbatim rule)
+## Field 8 — CCDExplorer links
 
-**[PLACEHOLDER — fill from `concordium/ccdscan-links.md` after Blocker 1]**
-
-Expected format:
 ```
-1. Agent Card registration: https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=<hash>
-2. Card hash pin:           https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=<hash>
-3. Base key binding:        https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=<hash>
-4. x402 testnet payment:    https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=<hash>
+Agent registration (CIS-8004 register, Agent #2046): https://ccdexplorer.io/testnet/transaction/f21b6b3dfd5e6b15b50929b924028a73db891e871b1496ec4dabb995f606f6ff
+Owner account: https://ccdexplorer.io/testnet/account/3cv5dVkY8n2hzqU8muyDAabuiz98hrbDsLf7SWZh9kSPYGtJW3
+x402 testnet payment: [fill after scripts/rehearse-demo.sh]
 ```
 
 ---
@@ -146,7 +142,7 @@ Char count: ~830.
 
 Example:
 ```
-Shipped for Concordium Trusted Agents Hackathon — Kajota buyer agent now Verified by Concordium, paying merchants over x402 with on-chain accountability. Four CCDExplorer txs, one MCP tool, one 3-min demo. kajota-paypal.vercel.app #ConcordiumTrustedAgents
+Shipped for Concordium Trusted Agents Hackathon — Kajota buyer agent now Verified by Concordium, paying merchants over x402 with on-chain accountability. Agent #2046 on CCDExplorer, one MCP tool, one 3-min demo. kajota-paypal.vercel.app #ConcordiumTrustedAgents
 ```
 
 ---
