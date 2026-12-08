@@ -1,3 +1,8 @@
+import {
+  KAJOTA_AGENT_MESSAGE,
+  KAJOTA_AGENT_OWNER,
+  KAJOTA_AGENT_TOKEN,
+} from "@/lib/concordium/demo-verdict";
 import { randomUUID } from "node:crypto";
 
 import type { Verdict } from "@/lib/concordium/verify";
@@ -119,7 +124,7 @@ export async function POST(req: Request) {
       // Verified by Concordium — preflight gate before the Cart Mandate.
       // In Phase A we emit a deterministic verdict that matches the
       // registered demo card (Kajota's own Concordium Trusted Agent
-      // record, agent #KAJOTA-DEMO on testnet). The real `verifyConcordium`
+      // record, agent #2046 on testnet). The real `verifyConcordium`
       // call is wired via the MCP wrapper (POST /api/mcp) so the demo
       // script can prove the live-registry path; the /chat SSE emits the
       // cached outcome.
@@ -129,10 +134,10 @@ export async function POST(req: Request) {
         text: "Running Verified-by-Concordium preflight on artisanleather.example before assembling the Cart Mandate.",
       });
       await sleep(STEP_MS * 0.7);
-      const demoAgentToken = "4WU5GvYGYZibDL7SJTGVo9xTiMjSbiHfGX8";
-      const demoOwner = "4owner0DEMO000000000000000000000000000000000000AB";
+      const demoAgentToken = KAJOTA_AGENT_TOKEN;
+      const demoOwner = KAJOTA_AGENT_OWNER;
       const demoVerdict: Verdict = {
-        code: "verified-external-key",
+        code: "not-bound",
         level: "info",
         tokenAddress: demoAgentToken,
         owner: demoOwner,
@@ -142,8 +147,7 @@ export async function POST(req: Request) {
           {
             level: "info",
             code: "concordium_verified",
-            message:
-              "Verified by Concordium: the payout address on Base Sepolia belongs to Concordium agent #KAJOTA-DEMO, whose owner is an identity-verified account.",
+            message: KAJOTA_AGENT_MESSAGE,
           },
         ],
       };

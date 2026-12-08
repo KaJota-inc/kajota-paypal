@@ -32,7 +32,7 @@ PayPal x402 buyer agent, now Verified by Concordium — registered in the CIS-80
 
 - [x] **Verified by Concordium badge** — `/mandate-inspector/:id` annotation + `/chat` preflight chip.
 - [x] **ERC-8004 Agent Card in Concordium Registry** — Agent #2046 registered with its Agent Card URL + metadata hash on chain (https://ccdexplorer.io/testnet/transaction/f21b6b3dfd5e6b15b50929b924028a73db891e871b1496ec4dabb995f606f6ff). CIS-8 key binding not yet done.
-- [x] **x402 testnet with sponsored fees** — `concordium/x402-pay.mjs`.
+- [ ] **x402 testnet with sponsored fees** — not yet live; `concordium/x402-pay.mjs` is an unsigned stub. Path to production.
 - [x] **MCP integration** — `/api/mcp` with `tools/list`, `buyer_chat.plan`, `concordium.verify`.
 
 ## Repository URL
@@ -66,11 +66,10 @@ Direct paths a judge can click:
 
 ## CCDExplorer link (primary)
 
-Fill the one the judge will click first — the x402 payment with sponsored
-fees. The remaining three live in the README section.
+The Agent #2046 registration (CIS-8004 `register`, verified Success):
 
 ```
-https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=<TBD>
+https://ccdexplorer.io/testnet/transaction/f21b6b3dfd5e6b15b50929b924028a73db891e871b1496ec4dabb995f606f6ff
 ```
 
 ## "Credible path to production" one-liner

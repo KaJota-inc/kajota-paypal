@@ -85,10 +85,10 @@ Format: `https://www.youtube.com/watch?v=<ID>` — YouTube unlisted.
 
 - [x] Verified by Concordium badge
 - [x] ERC-8004 Agent Card registered in Concordium's Agent Registry
-- [x] x402 payments with sponsored fees on testnet
+- [ ] x402 payments with sponsored fees on testnet (not yet: path to production)
 - [x] MCP or A2A integration
 
-All four are implemented. If the form forces a single-track pick, choose **Verified by Concordium badge** — it is the one goal that touches every other goal.
+Three are implemented; Concordium x402 is the next build step. If the form forces a single-track pick, choose **Verified by Concordium badge** — it is the one goal that touches every other goal.
 
 ---
 
@@ -97,7 +97,7 @@ All four are implemented. If the form forces a single-track pick, choose **Verif
 ```
 Agent registration (CIS-8004 register, Agent #2046): https://ccdexplorer.io/testnet/transaction/f21b6b3dfd5e6b15b50929b924028a73db891e871b1496ec4dabb995f606f6ff
 Owner account: https://ccdexplorer.io/testnet/account/3cv5dVkY8n2hzqU8muyDAabuiz98hrbDsLf7SWZh9kSPYGtJW3
-x402 testnet payment: [fill after scripts/rehearse-demo.sh]
+Live badge check: https://agent-registry-mcp.concordium.com/v1/badge-check/JyP9YgSFKA3jyBT8ccZ5C
 ```
 
 ---

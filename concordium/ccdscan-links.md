@@ -16,7 +16,7 @@ Verified on CCDExplorer 2026-12-08 (`Account Transaction Success`, block 51,851,
 | 1 | Register Kajota agent (CIS-8004 `register`, contract `<12802,0>`) — also sets `metadata_hash` | `f21b6b3dfd5e6b15b50929b924028a73db891e871b1496ec4dabb995f606f6ff` | https://ccdexplorer.io/testnet/transaction/f21b6b3dfd5e6b15b50929b924028a73db891e871b1496ec4dabb995f606f6ff | 2026-12-08 20:50:49 |
 | 2 | Pin Agent Card hash | — | Covered by tx 1: the registry writes `metadata_hash` (`0xbb0c7c75…e8e92b`) inside the `register` call; there is no separate pin transaction. | — |
 | 3 | Bind Base key via CIS-8 | — | **Not done.** Registered as a *Native* agent: the cross-chain flow needs an EVM wallet to prove key ownership, and none was available in time. | — |
-| 4 | x402 testnet payment with sponsored fees | `<TBD>` | https://ccdexplorer.io/testnet/transaction/<TBD> | — |
+| 4 | x402 testnet payment with sponsored fees | — | **Not done.** `concordium/x402-pay.mjs` posts an unsigned stub payload; a real signed, fee-sponsored payment is path-to-production work. | — |
 | 5 | Bind Arb Sepolia key via CIS-8 | — | Not done (as row 3). | — |
 
 **Registered agent**

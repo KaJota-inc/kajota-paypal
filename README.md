@@ -119,7 +119,6 @@ metadata hash written on chain. Binding its Base payout key via CIS-8
 | # | Transaction | CCDExplorer |
 |---|---|---|
 | 1 | Register Kajota agent (CIS-8004 `register`, sets Agent Card URL + metadata hash) | [`f21b6b3d…`](https://ccdexplorer.io/testnet/transaction/f21b6b3dfd5e6b15b50929b924028a73db891e871b1496ec4dabb995f606f6ff) |
-| 2 | x402 testnet payment with sponsored fees | pending — see `ccdscan-links.md` |
 
 ### Demo script
 
@@ -171,7 +170,8 @@ Four integration goals, all covered:
 - **Verified by Concordium badge** → `/mandate-inspector/*` panel + `/chat` preflight
 - **ERC-8004 Agent Card in Concordium Registry** → Agent #2046 registered
   with its Agent Card on chain (CIS-8 key binding not yet done)
-- **x402 testnet with sponsored fees** → `concordium/x402-pay.mjs`
+- **x402 on Concordium (path to production, not yet live)** → `concordium/x402-pay.mjs` is a
+  stub that posts an unsigned payload; a signed, sponsored-fee payment is the next build step
 - **MCP wrapper** → `/api/mcp` with `buyer_chat.plan` + `concordium.verify`
 
 ## Licence
