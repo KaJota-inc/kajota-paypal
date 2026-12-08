@@ -27,7 +27,7 @@ export default function Home() {
               Verified by Concordium
             </span>
             <span className="text-zinc-500 dark:text-zinc-400">
-              Agent Card pinned, CIS-8 key bound to Base &amp; Arb Sepolia &mdash;{" "}
+              Agent #2046 on Concordium&rsquo;s Agent Registry, card hash pinned on chain &mdash;{" "}
               <a
                 href="/.well-known/agent-card.json"
                 className="underline hover:text-zinc-700 dark:hover:text-zinc-200"
