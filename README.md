@@ -109,21 +109,16 @@ Open http://localhost:3000, then click `/chat` → `Run`, or `/dashboard` → `S
 The Concordium Trusted Agents layer (Encode Club × Concordium, Dec 9 2026
 deadline) bolts an accountability record onto the already-shipped Kajota
 buyer agent. One line summary: the Kajota agent is registered on
-Concordium's Agent Registry, its Agent Card hash is pinned on chain, and
-its Base + Arb Sepolia payout keys are bound via CIS-8 — so a merchant
-can see *"Verified by Concordium — verified-external-key"* before any
-PayPal order fires.
+Concordium's Agent Registry as Agent #2046, with its Agent Card URL and
+metadata hash written on chain. Binding its Base payout key via CIS-8
+(which upgrades the verdict to *verified-external-key*) is the next step.
 
-**Four CCDScan testnet transactions:** see
-[`concordium/ccdscan-links.md`](concordium/ccdscan-links.md) for the live
-hashes.
+**On-chain record (Concordium testnet):** details in
+[`concordium/ccdscan-links.md`](concordium/ccdscan-links.md).
 
-| # | Transaction | CCDScan |
+| # | Transaction | CCDExplorer |
 |---|---|---|
-| 1 | Register Agent Card (Agent Registry mint) | [testnet.ccdscan.io](https://testnet.ccdscan.io/) — see `ccdscan-links.md` |
-| 2 | Pin Agent Card hash (metadata_hash on chain) | [testnet.ccdscan.io](https://testnet.ccdscan.io/) — see `ccdscan-links.md` |
-| 3 | Bind Base Sepolia key via CIS-8 | [testnet.ccdscan.io](https://testnet.ccdscan.io/) — see `ccdscan-links.md` |
-| 4 | x402 testnet payment with sponsored fees | [testnet.ccdscan.io](https://testnet.ccdscan.io/) — see `ccdscan-links.md` |
+| 1 | Register Kajota agent (CIS-8004 `register`, sets Agent Card URL + metadata hash) | [`f21b6b3d…`](https://ccdexplorer.io/testnet/transaction/f21b6b3dfd5e6b15b50929b924028a73db891e871b1496ec4dabb995f606f6ff) |
 
 ### Demo script
 
@@ -173,9 +168,10 @@ See [`concordium/registry-census.md`](concordium/registry-census.md).
 Four integration goals, all covered:
 
 - **Verified by Concordium badge** → `/mandate-inspector/*` panel + `/chat` preflight
-- **ERC-8004 Agent Card in Concordium Registry** → Agent Card pinned via
-  CIS-8 key binding to the existing Base + Arb-Sepolia keys
-- **x402 testnet with sponsored fees** → `concordium/x402-pay.mjs`
+- **ERC-8004 Agent Card in Concordium Registry** → Agent #2046 registered
+  with its Agent Card on chain (CIS-8 key binding not yet done)
+- **x402 on Concordium (path to production, not yet live)** → `concordium/x402-pay.mjs` is a
+  stub that posts an unsigned payload; a signed, sponsored-fee payment is the next build step
 - **MCP wrapper** → `/api/mcp` with `buyer_chat.plan` + `concordium.verify`
 
 ## Licence

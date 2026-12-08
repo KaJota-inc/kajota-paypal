@@ -7,8 +7,14 @@
 
 import { ccdScanAccountUrl, type Verdict } from "@/lib/concordium/verify";
 
-const DEMO_TOKEN = "4WU5GvYGYZibDL7SJTGVo9xTiMjSbiHfGX8";
-const DEMO_OWNER = "4owner0DEMO000000000000000000000000000000000000AB";
+// Concordium testnet Agent #2046 — Kajota buyer agent (registered 2026-12-08).
+export const KAJOTA_AGENT_TOKEN = "JyP9YgSFKA3jyBT8ccZ5C";
+const DEMO_TOKEN = KAJOTA_AGENT_TOKEN;
+export const KAJOTA_AGENT_OWNER =
+  "3cv5dVkY8n2hzqU8muyDAabuiz98hrbDsLf7SWZh9kSPYGtJW3";
+export const KAJOTA_AGENT_MESSAGE =
+  "Kajota buyer agent #2046 is Active in Concordium's CIS-8004 Agent Registry (testnet) and owned by an identity-verified account. Its Base Sepolia payout key is not yet bound via CIS-8, so this payTo is checked against the agent's identity, not a bound key.";
+const DEMO_OWNER = KAJOTA_AGENT_OWNER;
 
 export type DemoVerdict = Verdict & {
   ownerExplorerUrl: string | null;
@@ -22,7 +28,7 @@ export function demoVerdictForMerchant(merchant: string): DemoVerdict {
   // agent, not the merchant storefront.
   void merchant;
   return {
-    code: "verified-external-key",
+    code: "not-bound",
     level: "info",
     tokenAddress: DEMO_TOKEN,
     owner: DEMO_OWNER,
@@ -33,21 +39,12 @@ export function demoVerdictForMerchant(merchant: string): DemoVerdict {
       {
         level: "info",
         code: "concordium_verified",
-        message:
-          "Verified by Concordium: the payout address on Base Sepolia belongs to Concordium agent #KAJOTA-DEMO, whose owner is an identity-verified account.",
+        message: KAJOTA_AGENT_MESSAGE,
       },
     ],
     ownerExplorerUrl: ccdScanAccountUrl(DEMO_OWNER, "testnet"),
     agentExplorerUrl: ccdScanAccountUrl(DEMO_TOKEN, "testnet"),
-    boundKeys: [
-      {
-        chain: "Base Sepolia",
-        address: "0xagent0000000000000000000000000000000000AB",
-      },
-      {
-        chain: "Arb Sepolia",
-        address: "0xagent0000000000000000000000000000000000AB",
-      },
-    ],
+    // No CIS-8 key bound yet — the Mandate Inspector hides the row when empty.
+    boundKeys: [],
   };
 }

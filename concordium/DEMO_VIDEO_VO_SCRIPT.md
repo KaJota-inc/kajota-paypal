@@ -103,21 +103,21 @@ coloured outcomes.
 
 (~52 words, ~27 seconds. Zoom the terminal if the colours are hard to read.)
 
-### Beat 5 — x402 sponsored-fee + CCDScan (1:50–2:20, 30s)
+### Beat 5 — Concordium's own badge check + CCDExplorer (1:50–2:20, 30s)
 
-**Tab 5.** Scroll to the top of the terminal. Run `node concordium/x402-pay.mjs`.
-A real testnet payment fires with Concordium sponsoring the gas. A
-CCDScan URL prints.
+**Tab 5.** Open https://agent-registry-mcp.concordium.com/v1/badge-check/JyP9YgSFKA3jyBT8ccZ5C
+(Concordium's service, not ours). Point at `badge_valid: true`, `status_active`,
+`hash_matches_on_chain`.
 
-**Tab 6.** Paste the hash into CCDScan, let the tx load. Point at the
-Sponsored Transaction field.
+**Tab 6.** Open https://ccdexplorer.io/testnet/transaction/f21b6b3dfd5e6b15b50929b924028a73db891e871b1496ec4dabb995f606f6ff. Point at Function `register`,
+Contract CIS-8004 and the agent URI.
 
-> "One x402 payment on Concordium testnet, with the facilitator
-> sponsoring the gas. The buyer signs, the fee payer is Concordium's
-> facilitator — the buyer never holds CCD. CCDScan confirms the
-> transaction."
+> "Don't take our word for it: this is Concordium's own registry service
+> checking Kajota's badge. Agent 2046 is active, its owner is an
+> identity-verified account, and the card we serve hashes to exactly what
+> is pinned on chain. CCDExplorer shows the registration."
 
-(~41 words, ~23 seconds. Leaves 7s for the CCDScan page to settle.)
+(~50 words, ~25 seconds. Only record this beat after `badge_valid` reads true.)
 
 ### Beat 6 — MCP endpoint + Agent Card (2:20–2:45, 25s)
 
@@ -182,11 +182,7 @@ Don't push through; abort the take and re-record if:
   `verified-external-key` with `info`. If it flips, the deploy isn't
   the current one — re-run `vercel --prod --yes` and wait 60s before
   re-trying.
-- Beat 5 (`x402-pay`): the script exits with "skipped" (facilitator URL
-  unset). Means `.env.local` isn't picking up
-  `CONCORDIUM_X402_FACILITATOR_URL` on the recording machine. Export
-  the two env vars inline in the terminal and re-run; the viewer won't
-  see the env export.
+- Beat 5 (badge check): if `badge_valid` is false, the new card hash has not been pinned with `setAgentURI` yet, or the deploy is stale. Do not record this beat until it reads true.
 - Beat 6 (`curl /api/mcp`): the response is HTML instead of JSON. Means
   the deploy is cached a stale build; hit `?cb=$(date +%s)` on any URL
   once, then re-curl.

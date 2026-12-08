@@ -9,16 +9,24 @@ transaction has been fired.
 
 ## Status
 
-| # | Transaction | Hash | CCDScan link | Fired at |
+Verified on CCDExplorer 2026-12-08 (`Account Transaction Success`, block 51,851,938).
+
+| # | Transaction | Hash | CCDExplorer link | Fired at (UTC) |
 |---|---|---|---|---|
-| 1 | Register Agent Card (Agent Registry mint) | `<TBD>` | https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=<TBD> | — |
-| 2 | Pin Agent Card hash (metadata_hash on chain) | `<TBD>` | https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=<TBD> | — |
-| 3 | Bind Base Sepolia key via CIS-8 | `<TBD>` | https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=<TBD> | — |
-| 4 | x402 testnet payment with sponsored fees | `<TBD>` | https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=<TBD> | — |
+| 1 | Register Kajota agent (CIS-8004 `register`, contract `<12802,0>`) — also sets `metadata_hash` | `f21b6b3dfd5e6b15b50929b924028a73db891e871b1496ec4dabb995f606f6ff` | https://ccdexplorer.io/testnet/transaction/f21b6b3dfd5e6b15b50929b924028a73db891e871b1496ec4dabb995f606f6ff | 2026-12-08 20:50:49 |
+| 2 | Pin Agent Card hash | — | Covered by tx 1: the registry writes `metadata_hash` (`0xbb0c7c75…e8e92b`) inside the `register` call; there is no separate pin transaction. | — |
+| 3 | Bind Base key via CIS-8 | — | **Not done.** Registered as a *Native* agent: the cross-chain flow needs an EVM wallet to prove key ownership, and none was available in time. | — |
+| 4 | x402 testnet payment with sponsored fees | — | **Not done.** `concordium/x402-pay.mjs` posts an unsigned stub payload; a real signed, fee-sponsored payment is path-to-production work. | — |
+| 5 | Bind Arb Sepolia key via CIS-8 | — | Not done (as row 3). | — |
 
-Optional fifth (same flow as #3, different chain):
+**Registered agent**
 
-| 5 | Bind Arb Sepolia key via CIS-8 | `<TBD>` | https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=<TBD> | — |
+- Agent #2046 · Agent ID `ccd:4221332d34e1694168c2a0c0b3fd0f27/cis-2:JyP9YgSFKA3jyBT8ccZ5C`
+- Owner account: [`3cv5dVkY8n…SPYGtJW3`](https://ccdexplorer.io/testnet/account/3cv5dVkY8n2hzqU8muyDAabuiz98hrbDsLf7SWZh9kSPYGtJW3)
+- CIS-2 token `fe07000000000000` on CIS-8004 registry contract `<12802,0>`
+- Metadata URL: https://kajota-paypal.vercel.app/.well-known/agent-card.json
+- Metadata hash: `0xbb0c7c75132826592ed0659bb1a6694296ca91352a88750e3656231ce6e8e92b`
+  (computed by the registry app; it does not equal a plain SHA-256 of the served card, so its derivation is unverified)
 
 ## How to fire them
 

@@ -53,17 +53,15 @@ else
   cat /tmp/concordium-demo.out; exit 1
 fi
 
-echo -e "${C}Beat 5 — x402 sponsored-fee pay (1:50)${OFF}"
-if (cd "$(dirname "$0")/.." && node concordium/x402-pay.mjs > /tmp/x402.out 2>&1); then
-  if grep -q "skipped" /tmp/x402.out; then
-    printf "  %-38s ${DIM}skipped (env unset)${OFF}\n" "x402-pay.mjs"
-    echo -e "    ${DIM}Set CONCORDIUM_X402_FACILITATOR_URL + CONCORDIUM_X402_FEE_PAYER in .env.local to fire for real.${OFF}"
-  else
-    printf "  %-38s ${G}paid${OFF}\n" "x402-pay.mjs"
-  fi
+echo -e "${C}Beat 5 — Concordium badge check, Agent #2046 (1:50)${OFF}"
+badge=$(curl -sS "https://agent-registry-mcp.concordium.com/v1/badge-check/JyP9YgSFKA3jyBT8ccZ5C" \
+  | python3 -c 'import sys,json; d=json.load(sys.stdin); print(d.get("badge_valid"))' 2>/dev/null || echo error)
+if [[ "$badge" == "True" ]]; then
+  printf "  %-38s ${G}badge_valid true${OFF}\n" "Concordium check_badge"
 else
-  printf "  %-38s ${R}exited non-zero${OFF}\n" "x402-pay.mjs"
-  cat /tmp/x402.out; exit 1
+  printf "  %-38s ${R}badge_valid %s${OFF}\n" "Concordium check_badge" "$badge"
+  echo -e "    ${DIM}Pin the served card hash with setAgentURI, then re-run.${OFF}"
+  exit 1
 fi
 
 echo -e "${C}Beat 6 — MCP endpoint + Agent Card (2:20)${OFF}"
